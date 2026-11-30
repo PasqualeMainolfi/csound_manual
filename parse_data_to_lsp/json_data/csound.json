@@ -795,7 +795,7 @@
         "description": "A simpler scanned synthesis implementation."
     },
     "temposcal": {
-        "prefix": "temposcal(ktimescal, kamp, kpitch, ktab, klock [,ifftsize, idecim, konset, koffset, kthresh, ibeta])",
+        "prefix": "temposcal(ktimescal, kamp, kpitch, ktab, klock [,ifftsize, idecim, konset, koffset, kthresh, ibeta, kkeepform, kcoefs])",
         "body": "temposcal",
         "description": "Phase-locked vocoder processing with onset detection/processing, 'tempo-scaling'."
     },
@@ -1488,6 +1488,11 @@
         "prefix": "chani(kchan)",
         "body": "chani",
         "description": "Reads data from a channel of the inward software bus."
+    },
+    "swtaddsyn": {
+        "prefix": "swtaddsyn(wswt, kratio, kstretch, kshift, kthresh, kslew)",
+        "body": "swtaddsyn",
+        "description": "Resynthesises an SWT stream using per-subband additive oscillators."
     },
     "pchmidi": {
         "prefix": "pchmidi()",
@@ -2393,6 +2398,11 @@
         "prefix": "hvs2(kx, ky, inumParms, inumPointsX, inumPointsY, iOutTab, iPositionsTab, iSnapTab [, iConfigTab])",
         "body": "hvs2",
         "description": "Allows two-dimensional Hyper Vectorial Synthesis (HVS) controlled by externally-updated k-variables."
+    },
+    "swtanal": {
+        "prefix": "swtanal(asig, iN, iH, ifamily, iorder [, ilevels [, iboundary [, iwindow [, iola]]]])",
+        "body": "swtanal",
+        "description": "Generates a stationary wavelet transform (SWT) stream from a mono audio signal."
     },
     "slicearrayi": {
         "prefix": "slicearrayi({S, i, k}in[], istart, iend [, istride])",
@@ -3367,7 +3377,7 @@
     "clip": {
         "prefix": "clip(asig, imeth, ilimit [, iarg])",
         "body": "clip",
-        "description": "Clips an a-rate signal to a predefined limit, in a \u201csoft\u201d manner, using one of three methods."
+        "description": "Clips an a-rate signal to a given limit, in a \u201csoft\u201d manner, using one of three methods."
     },
     "\\#": {
         "prefix": "a # b  (bitwise NON EQUIVALENCE)",
@@ -4139,6 +4149,11 @@
         "body": "atscross",
         "description": "_atscross_ uses data from an ATS analysis file and data from an [atsbufread] to perform cross synthesis."
     },
+    "swtget": {
+        "prefix": "swtget(wswt, iband)",
+        "body": "swtget",
+        "description": "Reads one coefficient band from an SWT stream into a k-rate vector."
+    },
     "ephasor": {
         "prefix": "ephasor(kfreq, kR)",
         "body": "ephasor",
@@ -4748,6 +4763,11 @@
         "prefix": "trhighest(fin1, kscal)",
         "body": "trhighest",
         "description": "Extracts the highest-frequency track from a streaming track input signal."
+    },
+    "swtset": {
+        "prefix": "swtset(wswt, kcoeffs [, iband])",
+        "body": "swtset",
+        "description": "Creates a modified copy of an SWT stream by writing coefficients from a k-rate vector."
     },
     "vco2ift": {
         "prefix": "vco2ift(icps, iwave [, inyx])",
@@ -5370,7 +5390,7 @@
         "description": "A mostly bandlimited shape-shifting square-pulse-saw-sinewave oscillator with hardsync."
     },
     "mincer": {
-        "prefix": "mincer(atimpt, kamp, kpitch, ktab, klock [ ,ifftsize, idecim, ibeta])",
+        "prefix": "mincer(atimpt, kamp, kpitch, ktab, klock [ ,ifftsize, idecim, ibeta, kkeepform, kcoefs])",
         "body": "mincer",
         "description": "Phase-locked vocoder processing."
     },
@@ -5729,6 +5749,11 @@
         "body": "stmedgecount",
         "description": "Returns the number of edges in the graph of a runner."
     },
+    "swtsynth": {
+        "prefix": "swtsynth(wswt)",
+        "body": "swtsynth",
+        "description": "Resynthesises an SWT stream as audio."
+    },
     "fmanal": {
         "prefix": "fmanal(are, aim)",
         "body": "fmanal",
@@ -6043,6 +6068,11 @@
         "prefix": "outkpc(kchn, kprog, kmin, kmax [, iport])",
         "body": "outkpc",
         "description": "Sends MIDI program change messages at k-rate."
+    },
+    "pshifter": {
+        "prefix": "pshifter(ain, kpitch, kfscal, klock, kkeepform [, ifftsize, idecim, ibeta, kcoefs])",
+        "body": "pshifter",
+        "description": "Phase-locked pitch shifting of a live audio signal, with optional formant scaling."
     },
     "atsinterpread": {
         "prefix": "atsinterpread(kfreq)",
@@ -6425,7 +6455,7 @@
         "description": "Writes audio data to an external device or stream, either from audio variables or from an audio array."
     },
     "filescal": {
-        "prefix": "filescal(ktimescal, kamp, kpitch, Sfile, klock [,ifftsize, idecim, konset, koffset, kthresh, ibeta])",
+        "prefix": "filescal(ktimescal, kamp, kpitch, Sfile, klock [,ifftsize, idecim, konset, koffset, kthresh, ibeta, kkeepform, kcoefs])",
         "body": "filescal",
         "description": "Phase-locked vocoder processing with onset detection/processing, 'tempo-scaling'."
     },
@@ -6505,7 +6535,7 @@
         "description": "Split a trigger signal (i.e. a timed sequence of control-rate impulses) into several channels following a structure designed by the user."
     },
     "midion": {
-        "prefix": "midion(kchn, knum, kvel)",
+        "prefix": "midion(kchn, knum, kvel [, iport])",
         "body": "midion",
         "description": "Generates MIDI note messages at k-rate."
     },
@@ -7050,7 +7080,7 @@
         "description": "Reverberates an input signal with a \u201ccolored\u201d frequency response."
     },
     "moscil": {
-        "prefix": "moscil(kchn, knum, kvel, kdur, kpause)",
+        "prefix": "moscil(kchn, knum, kvel, kdur, kpause [, iport])",
         "body": "moscil",
         "description": "Sends a stream of the MIDI notes."
     },
