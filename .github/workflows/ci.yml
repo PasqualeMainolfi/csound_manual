@@ -34,9 +34,11 @@ jobs:
           cd site
           mkdir -p csound_resources
           mkdir -p csound_resources/opcodes
+          mkdir -p csound_resources/scoregens
           mkdir -p csound_resources/examples
           cp -r ../parse_data_to_lsp/json_data/* csound_resources/
           cp -r ../docs/opcodes/* csound_resources/opcodes/
+          cp -r ../docs/scoregens/* csound_resources/scoregens/
           cp -r ../docs/examples/* csound_resources/examples/
           zip -r ../csound_manual-html.zip .
 
